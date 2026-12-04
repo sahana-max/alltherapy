@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact">
+  <h1>Contact</h1>
+  <p>Placeholder form — connect it to your form service (action URL) before launch.</p>
+  <form method="post" action="#">
+    <label>Name<input name="name" required /></label>
+    <label>Email<input type="email" name="email" required /></label>
+    <label>Message<textarea name="message" rows="5"></textarea></label>
+    <p><button class="btn" type="submit">Send</button></p>
+  </form>
+</Layout>

@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+const s = ['Anxiety & stress','Depression','Relationships','Trauma & PTSD','Grief & loss','Life transitions'];
+---
+<Layout title="Services">
+  <h1>Services</h1>
+  <div class="grid">{s.map(x => <div class="card"><h3>{x}</h3><p>Placeholder description — replace with your own.</p></div>)}</div>
+</Layout>

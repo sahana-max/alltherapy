@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+const items = [
+  ['Individual Therapy','One-to-one sessions tailored to your goals.'],
+  ['Couples Therapy','Communication and connection, together.'],
+  ['Family Therapy','Support for every stage of family life.'],
+];
+---
+<Layout title="Home">
+  <section class="hero">
+    <h1>Therapy for every part of life</h1>
+    <p>Compassionate, evidence-based support in a safe and welcoming space.</p>
+    <a class="btn" href="/contact">Book a session</a>
+  </section>
+  <div class="grid">
+    {items.map(([t,d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+  </div>
+</Layout>
