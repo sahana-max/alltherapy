@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { getStripe, json } from '../../lib/stripe';
 
-export const prerender = false;
+export const prerender = !process.env.VERCEL ? true : false;
 const Body = z.object({ slugs: z.array(z.string()).min(1).max(50) });
 
 /** One-time purchase: builds a Stripe Checkout Session. Prices are taken from the content collection, NEVER from the client. */

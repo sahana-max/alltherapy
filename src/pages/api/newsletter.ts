@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { json } from '../../lib/stripe';
 import { getNewsletterProvider } from '../../lib/newsletter';
 
-export const prerender = false;
+export const prerender = !process.env.VERCEL ? true : false;
 const Body = z.object({ email: z.string().email().max(254), tag: z.string().max(40).optional(), company: z.string().max(0).optional() /* honeypot */ });
 
 export const POST: APIRoute = async ({ request }) => {

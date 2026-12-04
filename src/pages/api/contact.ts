@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'astro/zod';
 import { json } from '../../lib/stripe';
 
-export const prerender = false;
+export const prerender = !process.env.VERCEL ? true : false;
 const ContactSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name.').max(100),
   email: z.string().trim().email('Please enter a valid email address.').max(254),

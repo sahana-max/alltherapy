@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'astro/zod';
 import { getStripe, json } from '../../lib/stripe';
 
-export const prerender = false;
+export const prerender = !process.env.VERCEL ? true : false;
 const Body = z.object({ plan: z.enum(['monthly', 'annual']) });
 
 /** Subscription checkout. TODO: create two recurring Prices in Stripe and set the env vars below. */

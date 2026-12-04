@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site .vercel/output/static",
-    "build:fast": "astro build && pagefind --site .vercel/output/static",
+    "build": "astro check && astro build && pagefind --site $(test -d .vercel/output/static && echo .vercel/output/static || echo dist)",
+    "build:fast": "astro build && pagefind --site $(test -d .vercel/output/static && echo .vercel/output/static || echo dist)",
     "preview": "astro preview",
     "check": "astro check"
   },

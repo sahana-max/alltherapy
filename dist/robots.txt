@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /checkout/
-Disallow: /account
-
-Sitemap: https://sagewell.example.com/sitemap-index.xml
