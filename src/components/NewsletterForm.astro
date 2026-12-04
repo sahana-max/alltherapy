@@ -1,0 +1,12 @@
+---
+const { id = 'nl', tag = 'newsletter', button = 'Get the free resource' } = Astro.props as { id?: string; tag?: string; button?: string };
+---
+<form class="newsletter-form flex flex-wrap gap-3" method="post" action="/api/newsletter" novalidate data-tag={tag}>
+  <div class="min-w-[14rem] flex-1">
+    <label for={`${id}-email`} class="sr-only">Email address</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required placeholder="you@school.org" class="input" aria-describedby={`${id}-msg`} />
+  </div>
+  <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <button type="submit" class="btn-accent">{button}</button>
+  <p id={`${id}-msg`} role="status" aria-live="polite" class="text-sm sm:basis-full"></p>
+</form>

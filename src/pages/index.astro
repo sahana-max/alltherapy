@@ -1,18 +1,130 @@
 ---
-import Layout from '../layouts/Layout.astro';
-const items = [
-  ['Individual Therapy','One-to-one sessions tailored to your goals.'],
-  ['Couples Therapy','Communication and connection, together.'],
-  ['Family Therapy','Support for every stage of family life.'],
-];
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import TestimonialCarousel from '../islands/TestimonialCarousel';
+import { getCollection } from 'astro:content';
+import { allProducts, toCard, MEMBERSHIP, money } from '../lib/catalog';
+
+const products = await allProducts();
+const professions = (await getCollection('professions')).map((p) => p.data);
+const areas = (await getCollection('practiceAreas')).map((p) => p.data);
+const testimonials = (await getCollection('testimonials')).map((t) => t.data);
+const iconFor = (p: (typeof products)[number]) => areas.find((a) => a.slug === p.data.practiceAreas[0])?.icon ?? 'leaf';
+const pool = [...products.filter((p) => p.data.featured), ...products.filter((p) => !p.data.featured)].slice(0, 24);
+const fresh = products.slice(0, 4);
 ---
-<Layout title="Home">
-  <section class="hero">
-    <h1>Therapy for every part of life</h1>
-    <p>Compassionate, evidence-based support in a safe and welcoming space.</p>
-    <a class="btn" href="/contact">Book a session</a>
+<Base title="Home" pagefind>
+  <Hero />
+
+  <section class="section" aria-labelledby="find-h">
+    <div class="container-x">
+      <h2 id="find-h" class="max-w-xl">Find what you need in seconds</h2>
+      <p class="mt-2 text-muted">Choose your role to see resources picked for you.</p>
+      <div role="tablist" aria-label="Choose your profession" class="mt-6 flex flex-wrap gap-2" id="prof-tabs">
+        <button role="tab" id="tab-all" aria-selected="true" aria-controls="prof-panel" data-filter="" tabindex="0" class="rounded-full border border-line px-4 py-2 font-semibold aria-selected:border-primary aria-selected:bg-primary aria-selected:text-primary-fg">All</button>
+        {professions.map((p) => <button role="tab" id={`tab-${p.slug}`} aria-selected="false" aria-controls="prof-panel" data-filter={p.slug} tabindex="-1" class="rounded-full border border-line px-4 py-2 font-semibold aria-selected:border-primary aria-selected:bg-primary aria-selected:text-primary-fg">{p.name}</button>)}
+      </div>
+      <div id="prof-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="0" class="mt-6">
+        <ul id="prof-row" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {pool.map((p, i) => <li hidden={i >= 4} data-professions={p.data.professions.join(' ')}><ProductCard p={toCard(p)} icon={iconFor(p)} /></li>)}
+        </ul>
+        <p id="prof-status" class="sr-only" role="status" aria-live="polite"></p>
+        <p class="mt-6"><a id="prof-link" href="/shop" class="btn-ghost">See all resources</a></p>
+      </div>
+    </div>
   </section>
-  <div class="grid">
-    {items.map(([t,d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
-  </div>
-</Layout>
+
+  <section class="section bg-soft" aria-labelledby="areas-h">
+    <div class="container-x">
+      <h2 id="areas-h">Explore by practice area</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {areas.map((a) => (
+          <li><a href={`/category/${a.slug}`} class="card group flex h-full flex-col gap-3 p-5 text-fg no-underline transition hover:-translate-y-1 hover:border-primary">
+            <span class="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary"><Icon name={a.icon} size={26} /></span>
+            <span class="font-serif text-lg font-semibold">{a.name}</span>
+            <span class="text-sm text-muted">{a.description}</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="start-h">
+    <div class="container-x">
+      <div class="mx-auto max-w-2xl text-center"><h2 id="start-h">Not sure where to start?</h2><p class="mt-2 text-muted">Buy exactly what you need today, or unlock everything and save.</p></div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="card p-7">
+          <h3>Single purchase</h3>
+          <p class="mt-1 text-muted">Perfect for a specific need right now.</p>
+          <ul class="mt-5 space-y-2">
+            {['Pay once per resource', 'Lifetime access to your downloads', 'Resources from about $7'].map((t) => <li class="flex gap-2"><Icon name="check" class="mt-1 shrink-0 text-primary" size={20} />{t}</li>)}
+          </ul>
+          <a href="/shop" class="btn-ghost mt-6">Browse resources</a>
+        </div>
+        <div class="card relative border-2 !border-primary p-7">
+          <span class="absolute -top-3 right-6 rounded-full bg-accent px-3 py-0.5 text-sm font-bold text-accent-fg">Best value</span>
+          <h3>Membership</h3>
+          <p class="mt-1 text-muted">Everything marked “included”, plus new releases monthly.</p>
+          <ul class="mt-5 space-y-2">
+            {[`Unlimited downloads from ${money(MEMBERSHIP.monthly)}/month`, 'New resources added every month', 'Cancel anytime'].map((t) => <li class="flex gap-2"><Icon name="check" class="mt-1 shrink-0 text-primary" size={20} />{t}</li>)}
+          </ul>
+          <a href="/membership" class="btn-primary mt-6">See membership</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-soft" aria-labelledby="new-h">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-3"><h2 id="new-h">New this month</h2><a href="/shop?sort=newest" class="font-semibold">View all new →</a></div>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {fresh.map((p) => <li><ProductCard p={toCard(p)} icon={iconFor(p)} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="love-h">
+    <div class="container-x">
+      <h2 id="love-h" class="mb-8 text-center">Loved by professionals</h2>
+      <TestimonialCarousel client:visible items={testimonials} />
+      <p class="mt-4 text-center text-xs text-muted">Placeholder testimonials for demonstration.</p>
+    </div>
+  </section>
+
+  <section class="bg-primary py-14 text-primary-fg" aria-labelledby="nl-h">
+    <div class="container-x grid items-center gap-6 md:grid-cols-2">
+      <div><h2 id="nl-h" class="!text-primary-fg">Get a free resource every week</h2><p class="mt-2 opacity-90">One practical idea and one printable, straight to your inbox. Unsubscribe anytime.</p></div>
+      <div class="rounded-2xl bg-bg p-4 text-fg"><NewsletterForm id="home-nl" tag="home" /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#prof-tabs [role=tab]')];
+  const items = [...document.querySelectorAll<HTMLElement>('#prof-row > li')];
+  const panel = document.getElementById('prof-panel')!, status = document.getElementById('prof-status')!;
+  const link = document.getElementById('prof-link') as HTMLAnchorElement;
+  function select(tab: HTMLButtonElement, focus = false) {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tab.id);
+    const f = tab.dataset.filter!;
+    let shown = 0;
+    items.forEach((li) => { const ok = !f || li.dataset.professions!.split(' ').includes(f); const show = ok && shown < 4; if (show) shown++; li.hidden = !show; });
+    link.href = f ? `/profession/${f}` : '/shop';
+    link.textContent = f ? `See all for ${tab.textContent}s` : 'See all resources';
+    status.textContent = `Showing ${shown} resources for ${tab.textContent}.`;
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key; let n = -1;
+      if (k === 'ArrowRight') n = (i + 1) % tabs.length; else if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length; else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1;
+      if (n >= 0) { e.preventDefault(); select(tabs[n], true); }
+    });
+  });
+  select(tabs[0]);
+</script>

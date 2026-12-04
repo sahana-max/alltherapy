@@ -1,13 +1,42 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
-<Layout title="Contact">
-  <h1>Contact</h1>
-  <p>Placeholder form — connect it to your form service (action URL) before launch.</p>
-  <form method="post" action="#">
-    <label>Name<input name="name" required /></label>
-    <label>Email<input type="email" name="email" required /></label>
-    <label>Message<textarea name="message" rows="5"></textarea></label>
-    <p><button class="btn" type="submit">Send</button></p>
-  </form>
-</Layout>
+<Base title="Contact" description="Get in touch with the Sagewell team for support, licensing or partnerships.">
+  <PageHeader title="Contact us" intro="We reply within two business days." crumbs={[['Contact']]} />
+  <div class="container-x section max-w-2xl">
+    <form id="contact" novalidate class="space-y-5" aria-describedby="form-status">
+      <div><label for="c-name" class="mb-1 block font-semibold">Name <span aria-hidden="true">*</span></label><input id="c-name" name="name" class="input" autocomplete="name" required aria-describedby="e-name" /><p id="e-name" class="mt-1 text-sm text-accent"></p></div>
+      <div><label for="c-email" class="mb-1 block font-semibold">Email <span aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" class="input" autocomplete="email" required aria-describedby="e-email" /><p id="e-email" class="mt-1 text-sm text-accent"></p></div>
+      <div><label for="c-topic" class="mb-1 block font-semibold">Topic</label><select id="c-topic" name="topic" class="input"><option value="support">Support</option><option value="sales">Licensing / schools</option><option value="partnerships">Partnerships</option><option value="other">Other</option></select></div>
+      <div><label for="c-msg" class="mb-1 block font-semibold">Message <span aria-hidden="true">*</span></label><textarea id="c-msg" name="message" rows="6" class="input" required minlength="10" aria-describedby="e-message"></textarea><p id="e-message" class="mt-1 text-sm text-accent"></p></div>
+      <input type="text" name="company" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="btn-primary">Send message</button>
+      <p id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+  </div>
+</Base>
+<script>
+  const f = document.getElementById('contact') as HTMLFormElement, status = document.getElementById('form-status')!;
+  const rules: Record<string, (v: string) => string> = {
+    name: (v) => (v.trim().length < 2 ? 'Please enter your name.' : ''),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.'),
+    message: (v) => (v.trim().length < 10 ? 'Please write at least 10 characters.' : ''),
+  };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); status.textContent = ''; let first: HTMLElement | null = null;
+    for (const [k, rule] of Object.entries(rules)) {
+      const el = f.elements.namedItem(k) as HTMLInputElement, err = rule(el.value);
+      document.getElementById(`e-${k}`)!.textContent = err; el.setAttribute('aria-invalid', String(!!err));
+      if (err && !first) first = el;
+    }
+    if (first) { first.focus(); return; }
+    const body = Object.fromEntries(new FormData(f));
+    status.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json(); status.textContent = j.message; status.className = r.ok ? 'font-semibold text-primary' : 'text-accent';
+      if (r.ok) f.reset(); status.focus();
+    } catch { status.textContent = 'Something went wrong. Please try again.'; status.className = 'text-accent'; }
+  });
+</script>

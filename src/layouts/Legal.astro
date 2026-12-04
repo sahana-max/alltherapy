@@ -1,0 +1,9 @@
+---
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+const { title, updated = 'December 4, 2026' } = Astro.props;
+---
+<Base title={title} description={`${title} for Sagewell (placeholder legal text).`}>
+  <PageHeader title={title} intro={`Last updated ${updated}. Placeholder text: have counsel review before launch.`} crumbs={[[title]]} />
+  <div class="container-x section prose prose-lg max-w-3xl prose-headings:font-serif prose-headings:text-fg prose-p:text-fg prose-li:text-fg"><slot /></div>
+</Base>

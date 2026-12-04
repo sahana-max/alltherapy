@@ -1,0 +1,17 @@
+---
+---
+<div id="announce" hidden class="bg-primary text-primary-fg">
+  <div class="container-x flex items-center justify-center gap-3 py-2 text-sm">
+    <p class="text-center"><strong>New:</strong> Join Sagewell Membership and get every resource for one low price. <a href="/membership" class="font-bold text-primary-fg underline">See plans</a></p>
+    <button type="button" id="announce-close" class="grid size-8 shrink-0 place-items-center rounded-full hover:bg-black/15" aria-label="Dismiss announcement">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+</div>
+<script>
+  const el = document.getElementById('announce')!;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('sagewell:announce') === '1'; } catch {}
+  el.hidden = dismissed;
+  document.getElementById('announce-close')!.addEventListener('click', () => { el.hidden = true; try { localStorage.setItem('sagewell:announce', '1'); } catch {} });
+</script>

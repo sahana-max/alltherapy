@@ -1,0 +1,44 @@
+[
+  {
+    "id": "school-counselor",
+    "name": "School Counselor",
+    "slug": "school-counselor",
+    "description": "Lessons, small groups and tools for comprehensive school counseling programs.",
+    "icon": "school"
+  },
+  {
+    "id": "behavior-practitioner",
+    "name": "Behavior Practitioner",
+    "slug": "behavior-practitioner",
+    "description": "Data sheets, reinforcement systems and plans that make behavior work easier.",
+    "icon": "chart"
+  },
+  {
+    "id": "occupational-therapist",
+    "name": "Occupational Therapist",
+    "slug": "occupational-therapist",
+    "description": "Regulation, fine-motor and sensory resources ready for your next session.",
+    "icon": "hand"
+  },
+  {
+    "id": "speech-language-pathologist",
+    "name": "Speech-Language Pathologist",
+    "slug": "speech-language-pathologist",
+    "description": "Language, social-communication and articulation activities with built-in data.",
+    "icon": "speech"
+  },
+  {
+    "id": "psychologist",
+    "name": "Psychologist",
+    "slug": "psychologist",
+    "description": "Psychoeducation handouts, worksheets and assessment-friendly supports.",
+    "icon": "brain"
+  },
+  {
+    "id": "teacher",
+    "name": "Teacher",
+    "slug": "teacher",
+    "description": "Classroom-ready SEL, calm-down and community-building materials.",
+    "icon": "book"
+  }
+]

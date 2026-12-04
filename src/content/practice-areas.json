@@ -1,0 +1,72 @@
+[
+  {
+    "id": "school-counseling",
+    "name": "School Counseling",
+    "slug": "school-counseling",
+    "description": "Classroom lessons, career readiness and program-planning tools.",
+    "icon": "school"
+  },
+  {
+    "id": "mental-health-support",
+    "name": "Mental Health Support",
+    "slug": "mental-health-support",
+    "description": "Worksheets and handouts for anxiety, mood and coping skills.",
+    "icon": "heart"
+  },
+  {
+    "id": "behavior-support",
+    "name": "Behavior Support",
+    "slug": "behavior-support",
+    "description": "Visuals, trackers and positive-behavior systems.",
+    "icon": "chart"
+  },
+  {
+    "id": "speech-therapy",
+    "name": "Speech Therapy",
+    "slug": "speech-therapy",
+    "description": "Language and communication activities for every level.",
+    "icon": "speech"
+  },
+  {
+    "id": "occupational-therapy",
+    "name": "Occupational Therapy",
+    "slug": "occupational-therapy",
+    "description": "Sensory, motor and self-care skill builders.",
+    "icon": "hand"
+  },
+  {
+    "id": "small-group-curriculum",
+    "name": "Small Group Curriculum",
+    "slug": "small-group-curriculum",
+    "description": "Done-for-you multi-week group plans.",
+    "icon": "group"
+  },
+  {
+    "id": "play-sandplay-therapy",
+    "name": "Play & Sandplay Therapy",
+    "slug": "play-sandplay-therapy",
+    "description": "Prompts, trays and therapeutic play planning tools.",
+    "icon": "sprout"
+  },
+  {
+    "id": "therapeutic-supports",
+    "name": "Therapeutic Supports",
+    "slug": "therapeutic-supports",
+    "description": "Calm corners, feelings tools and regulation visuals.",
+    "icon": "leaf"
+  },
+  {
+    "id": "learning-support",
+    "name": "Learning Support",
+    "slug": "learning-support",
+    "description": "Executive-function and study-skills scaffolds.",
+    "icon": "bulb"
+  },
+  {
+    "id": "trauma-informed-care",
+    "name": "Trauma-Informed Care",
+    "slug": "trauma-informed-care",
+    "description": "Safety-first resources for sensitive, supportive practice.",
+    "icon": "shield"
+  }
+]

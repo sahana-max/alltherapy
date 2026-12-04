@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import SearchPalette from '../components/SearchPalette.astro';
+import CartDrawer from '../islands/CartDrawer';
+
+interface Props { title: string; description?: string; image?: string; type?: string; noindex?: boolean; pagefind?: boolean }
+const { title, description = 'Sagewell: ready-to-use resources for school counselors, therapists, OTs, SLPs, psychologists and teachers.', image, type, noindex, pagefind = false } = Astro.props;
+const fullTitle = title === 'Home' ? 'Sagewell: Resources for counselors, therapists & educators' : `${title} | Sagewell`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Sagewell blog" href="/rss.xml" />
+    <meta name="theme-color" content="#1d6a61" />
+    <Seo title={fullTitle} description={description} image={image} type={type} noindex={noindex} />
+    <script is:inline>
+      try { var t = localStorage.getItem('sagewell:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <AnnouncementBar />
+    <Header />
+    <main id="main" tabindex="-1" data-pagefind-body={pagefind ? '' : undefined}><slot /></main>
+    <Footer />
+    <SearchPalette />
+    <CartDrawer client:load />
+  </body>
+</html>
+
+<script>
+  // Add-to-cart buttons: <button data-add-to-cart data-slug data-title data-price>
+  import { addToCart, $cart } from '../lib/cart';
+  const mark = () => document.querySelectorAll<HTMLButtonElement>('[data-add-to-cart]').forEach((b) => {
+    const inCart = $cart.get().some((i) => i.slug === b.dataset.slug);
+    b.textContent = inCart ? 'In your cart: view' : (b.dataset.label ?? 'Add to cart');
+  });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-add-to-cart]');
+    if (!b) return;
+    addToCart({ slug: b.dataset.slug!, title: b.dataset.title!, price: Number(b.dataset.price) });
+  });
+  $cart.subscribe(mark);
+  document.addEventListener('astro:page-load', mark);
+
+  // Newsletter forms
+  document.addEventListener('submit', async (e) => {
+    const f = (e.target as HTMLElement).closest<HTMLFormElement>('.newsletter-form');
+    if (!f) return;
+    e.preventDefault();
+    const msg = f.querySelector<HTMLElement>('[role=status]')!, input = f.querySelector<HTMLInputElement>('input[type=email]')!;
+    if (!input.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; msg.className = 'text-sm sm:basis-full text-accent'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    input.removeAttribute('aria-invalid');
+    msg.textContent = 'Subscribing…'; msg.className = 'text-sm sm:basis-full text-muted';
+    try {
+      const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, company: (f.elements.namedItem('company') as HTMLInputElement).value, tag: f.dataset.tag }) });
+      const j = await r.json();
+      msg.textContent = j.message; msg.className = `text-sm sm:basis-full ${r.ok ? 'text-primary font-semibold' : 'text-accent'}`;
+      if (r.ok) f.reset();
+    } catch { msg.textContent = 'Something went wrong. Please try again.'; msg.className = 'text-sm sm:basis-full text-accent'; }
+  });
+</script>

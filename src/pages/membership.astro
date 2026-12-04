@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { allProducts, MEMBERSHIP, money } from '../lib/catalog';
+const products = await allProducts();
+const included = products.filter((p) => p.data.includedInMembership);
+const retail = included.reduce((s, p) => s + p.data.price, 0);
+const annualSavePct = Math.round((1 - MEMBERSHIP.annual / (MEMBERSHIP.monthly * 12)) * 100);
+const benefits = ['Unlimited access to every “included” resource', 'New resources added monthly', 'Editable Google Slides & Excel files', 'Priority support from our team', 'Early access to new curriculum', 'Cancel anytime, keep what you downloaded'];
+const faqs = [
+  ['Can I cancel anytime?', 'Yes. Cancel from your account in two clicks. Your access continues until the end of the billing period. (Placeholder policy.)'],
+  ['Do I keep resources after I cancel?', 'Placeholder: downloads you saved remain yours for personal professional use, but new downloads require an active membership.'],
+  ['Are all resources included?', 'Most are. Look for the “Included in membership” badge. A few special bundles are sold separately.'],
+  ['Can I share my membership?', 'Memberships are single-user. Contact us about school or district licenses.'],
+  ['What payment methods do you accept?', 'All major cards through Stripe secure checkout.'],
+];
+---
+<Base title="Membership" description="Unlimited access to every included Sagewell resource. Monthly or annual plans, cancel anytime." pagefind>
+  <PageHeader title="Membership" intro="One simple plan for unlimited access to everything marked “included”." crumbs={[['Membership']]} />
+
+  <section class="container-x section" aria-labelledby="plans-h">
+    <h2 id="plans-h" class="sr-only">Plans</h2>
+    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+      {[
+        { id: 'monthly', name: 'Monthly', price: MEMBERSHIP.monthly, per: 'month', note: 'Flexible. Cancel anytime.', best: false },
+        { id: 'annual', name: 'Annual', price: MEMBERSHIP.annual, per: 'year', note: `Save ${annualSavePct}% · about ${money(Math.round((MEMBERSHIP.annual / 12) * 100) / 100)}/month`, best: true },
+      ].map((p) => (
+        <div class:list={['card relative p-7', p.best && 'border-2 !border-primary']}>
+          {p.best && <span class="absolute -top-3 right-6 rounded-full bg-accent px-3 py-0.5 text-sm font-bold text-accent-fg">Best value</span>}
+          <h3>{p.name}</h3>
+          <p class="mt-3"><span class="font-serif text-5xl font-bold">{money(p.price)}</span><span class="text-muted"> / {p.per}</span></p>
+          <p class="mt-1 text-sm text-muted">{p.note}</p>
+          <ul class="mt-5 space-y-2">{benefits.map((b) => <li class="flex gap-2"><Icon name="check" size={20} class="mt-1 shrink-0 text-primary" />{b}</li>)}</ul>
+          <button type="button" class:list={[p.best ? 'btn-accent' : 'btn-primary', 'mt-6 w-full']} data-plan={p.id}>Choose {p.name.toLowerCase()}</button>
+        </div>
+      ))}
+    </div>
+    <p id="plan-msg" role="alert" class="mx-auto mt-4 max-w-4xl text-center text-accent"></p>
+    <p class="mt-2 text-center text-sm text-muted">Placeholder pricing. Secure checkout by Stripe.</p>
+  </section>
+
+  <section class="section bg-soft" aria-labelledby="cmp-h"><div class="container-x">
+    <h2 id="cmp-h">Membership vs. buying single items</h2>
+    <div class="mt-6 overflow-x-auto"><table class="card w-full min-w-[34rem] border-collapse text-left">
+      <caption class="sr-only">Comparison of single purchases and membership</caption>
+      <thead><tr class="border-b border-line"><th scope="col" class="p-4">&nbsp;</th><th scope="col" class="p-4">Single purchase</th><th scope="col" class="p-4 text-primary">Membership</th></tr></thead>
+      <tbody class="[&_td]:p-4 [&_th]:p-4 [&_tr]:border-b [&_tr]:border-line">
+        <tr><th scope="row">Cost for {included.length} included resources</th><td>{money(retail)}</td><td class="font-semibold">{money(MEMBERSHIP.annual)} / year</td></tr>
+        <tr><th scope="row">New resources</th><td>Buy each separately</td><td>Included monthly</td></tr>
+        <tr><th scope="row">Editable files</th><td>Where noted</td><td>Where noted, always available</td></tr>
+        <tr><th scope="row">Best for</th><td>One specific need</td><td>Regular, ongoing planning</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="container-x section" aria-labelledby="faq-h">
+    <h2 id="faq-h">Frequently asked questions</h2>
+    <div class="mt-6 max-w-3xl space-y-3">
+      {faqs.map(([q, a]) => (
+        <details class="card group p-1">
+          <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 font-semibold marker:hidden hover:bg-soft [&::-webkit-details-marker]:hidden">{q}<Icon name="chevron" class="shrink-0 transition group-open:rotate-180" /></summary>
+          <p class="px-4 pb-4 text-muted">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const msg = document.getElementById('plan-msg')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-plan]').forEach((b) => b.addEventListener('click', async () => {
+    msg.textContent = ''; const orig = b.textContent; b.disabled = true; b.textContent = 'Redirecting…';
+    try {
+      const r = await fetch('/api/membership-checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan: b.dataset.plan }) });
+      const j = await r.json();
+      if (!r.ok || !j.url) throw new Error(j.message);
+      location.href = j.url;
+    } catch (e) { msg.textContent = (e as Error).message || 'Something went wrong.'; b.disabled = false; b.textContent = orig; }
+  }));
+</script>

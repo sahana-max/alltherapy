@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CartLines from '../islands/CartLines';
+---
+<Base title="Your cart" noindex>
+  <PageHeader title="Your cart" crumbs={[['Cart']]} />
+  <div class="container-x section max-w-2xl"><CartLines client:load /></div>
+</Base>

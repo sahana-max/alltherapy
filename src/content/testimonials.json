@@ -1,0 +1,58 @@
+[
+  {
+    "id": "t1",
+    "name": "Maya R.",
+    "role": "Elementary School Counselor",
+    "quote": "I used to spend my Sundays building lessons. Now I prep a full week of classroom guidance in an hour.",
+    "rating": 4
+  },
+  {
+    "id": "t2",
+    "name": "Devon T.",
+    "role": "Behavior Analyst",
+    "quote": "The data sheets are clean, practical and my teams actually use them. The membership paid for itself in a month.",
+    "rating": 5
+  },
+  {
+    "id": "t3",
+    "name": "Priya S.",
+    "role": "Pediatric OT",
+    "quote": "Warm, kid-friendly visuals that do not feel babyish for my older students. Exactly what I was looking for.",
+    "rating": 5
+  },
+  {
+    "id": "t4",
+    "name": "Jordan L.",
+    "role": "School SLP",
+    "quote": "Every resource has built-in goals and data tracking. It cuts my paperwork time in half.",
+    "rating": 4
+  },
+  {
+    "id": "t5",
+    "name": "Alex M.",
+    "role": "School Psychologist",
+    "quote": "The psychoeducation handouts are accurate, readable and easy to send home to families.",
+    "rating": 5
+  },
+  {
+    "id": "t6",
+    "name": "Sam K.",
+    "role": "3rd Grade Teacher",
+    "quote": "My calm corner finally works. The students use the choice boards without being reminded.",
+    "rating": 5
+  },
+  {
+    "id": "t7",
+    "name": "Renee B.",
+    "role": "Mental Health Therapist",
+    "quote": "Beautiful, flexible worksheets. My teens respond so much better to these than to plain handouts.",
+    "rating": 4
+  },
+  {
+    "id": "t8",
+    "name": "Chris N.",
+    "role": "Middle School Counselor",
+    "quote": "The small-group curriculum is thoughtfully sequenced. I can run it as written or adapt it.",
+    "rating": 5
+  }
+]

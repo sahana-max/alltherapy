@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductFilters from '../../islands/ProductFilters';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { allProducts, toCard, taxonomies } from '../../lib/catalog';
+import { FORMATS, AGE_RANGES } from '../../lib/constants';
+
+export async function getStaticPaths() {
+  const items = await getCollection('professions');
+  return items.map((a) => ({ params: { slug: a.data.slug }, props: { prof: a.data } }));
+}
+const { prof } = Astro.props;
+const all = await allProducts();
+const products = all.map(toCard).filter((p) => p.professions.includes(prof.slug));
+const { professions, practiceAreas } = await taxonomies();
+const topAreas = practiceAreas.filter((a) => products.some((p) => p.practiceAreas.includes(a.slug))).slice(0, 4);
+---
+<Base title={`Resources for ${prof.name}s`} description={`${prof.description} Curated ${prof.name.toLowerCase()} resources from Sagewell.`}>
+  <PageHeader title={`Resources for ${prof.name}s`} intro={prof.description} crumbs={[['Find your profession'], [prof.name]]} />
+  <section class="container-x pt-10" aria-labelledby="top-areas">
+    <h2 id="top-areas" class="text-2xl">Popular with {prof.name.toLowerCase()}s</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {topAreas.map((a) => <li><a href={`/category/${a.slug}`} class="btn-ghost"><Icon name={a.icon} size={18} />{a.name}</a></li>)}
+      <li><a href="/membership" class="btn-primary">Unlock all with membership</a></li>
+    </ul>
+  </section>
+  <div class="container-x section">
+    <ProductFilters client:load products={products} professions={professions} areas={practiceAreas} formats={[...FORMATS]} ages={[...AGE_RANGES]} fixed={{ profession: prof.slug }} />
+  </div>
+</Base>

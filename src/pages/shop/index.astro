@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductFilters from '../../islands/ProductFilters';
+import { allProducts, toCard, taxonomies } from '../../lib/catalog';
+import { FORMATS, AGE_RANGES } from '../../lib/constants';
+const products = (await allProducts()).map(toCard);
+const { professions, practiceAreas } = await taxonomies();
+---
+<Base title="Shop all resources" description="Browse printable and digital resources for counselors, therapists and educators. Filter by profession, practice area, format and age group.">
+  <PageHeader title="Shop all resources" intro="Filter by profession, practice area, format or age group." crumbs={[['Shop']]} />
+  <div class="container-x section">
+    <ProductFilters client:load products={products} professions={professions} areas={practiceAreas} formats={[...FORMATS]} ages={[...AGE_RANGES]} />
+  </div>
+</Base>

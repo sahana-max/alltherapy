@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import { allProducts, toCard, money, MEMBERSHIP } from '../../lib/catalog';
+import { coverSvg } from '../../lib/cover';
+
+export async function getStaticPaths() {
+  const products = await allProducts();
+  return products.map((p) => ({ params: { slug: p.data.slug }, props: { product: p, all: products } }));
+}
+const { product, all } = Astro.props;
+const d = product.data;
+const { Content } = await render(product);
+const areas = (await getCollection('practiceAreas')).map((a) => a.data);
+const profs = (await getCollection('professions')).map((a) => a.data);
+const iconOf = (p: typeof product) => areas.find((a) => a.slug === p.data.practiceAreas[0])?.icon ?? 'leaf';
+const related = all.filter((p) => p.id !== product.id && p.data.practiceAreas.some((a) => d.practiceAreas.includes(a))).slice(0, 4);
+const price = d.salePrice ?? d.price;
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: d.title, description: d.shortDescription, offers: { '@type': 'Offer', price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' } };
+---
+<Base title={d.title} description={d.shortDescription} type="product" pagefind>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
+  <PageHeader title={d.title} crumbs={[['Shop', '/shop'], [areas.find((a) => a.slug === d.practiceAreas[0])?.name ?? 'Resource', `/category/${d.practiceAreas[0]}`], [d.title]]} />
+  <div class="container-x section grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+    <div>
+      <div class="card overflow-hidden" aria-label="Product images" role="group">
+        <div class="aspect-[4/3]" set:html={coverSvg(d.slug, iconOf(product), 0)} />
+      </div>
+      <ul class="mt-3 grid grid-cols-3 gap-3">
+        {[0, 1, 2].map((v) => <li class="card aspect-[4/3] overflow-hidden" set:html={coverSvg(d.slug, iconOf(product), v)} />)}
+      </ul>
+      <p class="mt-2 text-xs text-muted">Placeholder preview art. Replace with real product images.</p>
+    </div>
+    <div>
+      <div class="flex flex-wrap gap-2">
+        {d.includedInMembership && <a href="/membership" class="chip no-underline">✓ Included in membership</a>}
+        {d.salePrice && <span class="rounded-full bg-accent px-3 py-0.5 text-sm font-semibold text-accent-fg">On sale</span>}
+      </div>
+      <p class="mt-4 text-3xl font-bold" data-pagefind-meta="price">
+        {d.salePrice ? (<><span class="text-accent">{money(d.salePrice)}</span> <s class="text-lg font-normal text-muted"><span class="sr-only">Original price </span>{money(d.price)}</s></>) : money(d.price)}
+      </p>
+      <p class="mt-3 text-muted">{d.shortDescription}</p>
+      <button type="button" class="btn-accent mt-6 w-full sm:w-auto" data-add-to-cart data-slug={d.slug} data-title={d.title} data-price={price} data-label={`Add to cart · ${money(price)}`}>Add to cart · {money(price)}</button>
+      {d.includedInMembership && <p class="mt-3 text-sm text-muted">Or get it free with <a href="/membership">membership</a> from {money(MEMBERSHIP.monthly)}/month.</p>}
+      <dl class="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-6 text-sm">
+        <div><dt class="text-muted">File format</dt><dd class="font-semibold">{d.format.join(', ')}</dd></div>
+        <div><dt class="text-muted">Age range</dt><dd class="font-semibold">{d.ageRange}</dd></div>
+        <div><dt class="text-muted">Pages</dt><dd class="font-semibold">{d.pages}</dd></div>
+        <div><dt class="text-muted">License</dt><dd class="font-semibold">Single user</dd></div>
+        <div class="col-span-2"><dt class="text-muted">Great for</dt><dd class="mt-1 flex flex-wrap gap-1.5">{d.professions.map((s) => <a class="chip no-underline" href={`/profession/${s}`}>{profs.find((p) => p.slug === s)?.name}</a>)}</dd></div>
+      </dl>
+      <ul class="mt-6 space-y-2 text-sm">
+        {['Instant digital download', 'Print, project or share digitally', 'Secure checkout with Stripe'].map((t) => <li class="flex gap-2"><Icon name="check" class="shrink-0 text-primary" size={18} />{t}</li>)}
+      </ul>
+    </div>
+  </div>
+  <section class="container-x pb-6"><div class="prose prose-lg max-w-3xl prose-headings:font-serif prose-a:text-primary prose-headings:text-fg prose-p:text-fg prose-li:text-fg prose-strong:text-fg"><Content /></div></section>
+  {related.length > 0 && (
+    <section class="section bg-soft" aria-labelledby="rel-h"><div class="container-x">
+      <h2 id="rel-h">You might also like</h2>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{related.map((p) => <li><ProductCard p={toCard(p)} icon={iconOf(p)} /></li>)}</ul>
+    </div></section>
+  )}
+</Base>

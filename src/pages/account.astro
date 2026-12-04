@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Base title="My account" noindex>
+  <PageHeader title="My account" intro="Sign in to see your downloads and manage your membership." crumbs={[['Account']]} />
+  <div class="container-x section grid gap-8 md:grid-cols-2">
+    <section class="card p-6" aria-labelledby="login-h">
+      <h2 id="login-h" class="text-2xl">Membership login</h2>
+      <form id="login" class="mt-4 space-y-3" novalidate>
+        <div><label for="acc-email" class="mb-1 block font-semibold">Email</label><input id="acc-email" type="email" required autocomplete="email" class="input" aria-describedby="login-msg" /></div>
+        <button class="btn-primary w-full" type="submit">Send me a sign-in link</button>
+        <p id="login-msg" role="status" aria-live="polite" class="text-sm text-muted"></p>
+      </form>
+      <p class="mt-4 text-sm text-muted">Auth is stubbed behind an <code>AuthProvider</code> interface (<code>src/lib/auth.ts</code>). Plug in Clerk, Auth.js or Supabase.</p>
+    </section>
+    <section class="card p-6" aria-labelledby="dl-h">
+      <h2 id="dl-h" class="text-2xl">My downloads</h2>
+      <div id="downloads" class="mt-4"><p class="text-muted">Sign in to see your purchased resources.</p></div>
+      <a href="/shop" class="btn-ghost mt-4">Browse resources</a>
+    </section>
+  </div>
+</Base>
+<script>
+  import { auth } from '../lib/auth';
+  const form = document.getElementById('login') as HTMLFormElement, msg = document.getElementById('login-msg')!;
+  const email = document.getElementById('acc-email') as HTMLInputElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!email.checkValidity()) { msg.textContent = 'Enter a valid email address.'; email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
+    email.removeAttribute('aria-invalid');
+    msg.textContent = (await auth.signIn(email.value)).message;
+  });
+  auth.getSession().then(async (s) => {
+    if (!s) return;
+    const items = await auth.listDownloads(s);
+    const box = document.getElementById('downloads')!; box.replaceChildren();
+    items.forEach((i) => { const a = document.createElement('a'); a.href = i.url; a.textContent = i.title; a.className = 'block'; box.append(a); });
+  });
+</script>

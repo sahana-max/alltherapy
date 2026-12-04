@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { render } from 'astro:content';
+import { publishedPosts, tagSlug } from '../../lib/posts';
+import { formatDate, readingTime } from '../../lib/catalog';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString(), author: { '@type': 'Person', name: d.author } };
+---
+<Base title={d.title} description={d.description} type="article" pagefind>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
+  <PageHeader title={d.title} intro={d.description} crumbs={[['Blog', '/blog'], [d.title]]} />
+  <div class="container-x section grid gap-10 lg:grid-cols-[1fr_16rem]">
+    <article>
+      <p class="mb-6 text-muted">By {d.author} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingTime(post.body)} min read</p>
+      <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-fg prose-p:text-fg prose-li:text-fg prose-strong:text-fg prose-a:text-primary"><Content /></div>
+      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Tags">{d.tags.map((t) => <li><a class="chip no-underline" href={`/blog/tag/${tagSlug(t)}`}>#{t}</a></li>)}</ul>
+    </article>
+    {toc.length > 0 && (
+      <aside class="lg:order-last" aria-label="Table of contents"><nav class="card sticky top-24 p-5" aria-labelledby="toc-h">
+        <h2 id="toc-h" class="mb-3 font-sans text-base font-bold">On this page</h2>
+        <ol class="space-y-1.5 text-sm">{toc.map((h) => <li class:list={[h.depth === 3 && 'ml-4']}><a href={`#${h.slug}`} class="text-muted no-underline hover:text-primary hover:underline">{h.text}</a></li>)}</ol>
+      </nav></aside>
+    )}
+  </div>
+</Base>

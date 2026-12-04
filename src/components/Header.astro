@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import MobileMenu from '../islands/MobileMenu';
+const [areas, professions] = await Promise.all([getCollection('practiceAreas'), getCollection('professions')]);
+const pa = areas.map((a) => a.data);
+const pr = professions.map((a) => a.data);
+const path = Astro.url.pathname;
+const cur = (p: string) => (path === p || path.startsWith(p + '/') ? 'page' : undefined);
+const linkCls = 'inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-semibold text-fg no-underline hover:bg-soft';
+---
+<header class="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+  <div class="container-x flex h-16 items-center gap-2">
+    <a href="/" class="mr-2 flex items-center gap-2 font-serif text-2xl font-bold text-primary no-underline" aria-label="Sagewell home">
+      <img src="/favicon.svg" width="32" height="32" alt="" /> Sagewell
+    </a>
+
+    <nav aria-label="Main" class="hidden flex-1 items-center lg:flex">
+      <div class="relative" data-mega>
+        <button type="button" class={linkCls} aria-expanded="false" aria-controls="mega-shop">Shop <Icon name="chevron" size={16} /></button>
+        <div id="mega-shop" hidden class="card absolute left-0 top-full mt-2 w-[44rem] p-5">
+          <div class="mb-3 flex items-center justify-between"><p class="eyebrow">Practice areas</p><a href="/shop" class="text-sm font-semibold">All resources →</a></div>
+          <ul class="grid grid-cols-2 gap-1">
+            {pa.map((a) => (<li><a href={`/category/${a.slug}`} class="flex items-start gap-3 rounded-xl p-2 text-fg no-underline hover:bg-soft"><Icon name={a.icon} class="mt-0.5 shrink-0 text-primary" /><span><span class="block font-semibold">{a.name}</span><span class="block text-sm text-muted">{a.description}</span></span></a></li>))}
+          </ul>
+        </div>
+      </div>
+      <div class="relative" data-mega>
+        <button type="button" class={linkCls} aria-expanded="false" aria-controls="mega-prof">Find Your Profession <Icon name="chevron" size={16} /></button>
+        <div id="mega-prof" hidden class="card absolute left-0 top-full mt-2 w-[30rem] p-5">
+          <ul class="grid gap-1">
+            {pr.map((a) => (<li><a href={`/profession/${a.slug}`} class="flex items-start gap-3 rounded-xl p-2 text-fg no-underline hover:bg-soft"><Icon name={a.icon} class="mt-0.5 shrink-0 text-primary" /><span><span class="block font-semibold">{a.name}</span><span class="block text-sm text-muted">{a.description}</span></span></a></li>))}
+          </ul>
+        </div>
+      </div>
+      <a href="/membership" class={linkCls} aria-current={cur('/membership')}>Membership</a>
+      <a href="/blog" class={linkCls} aria-current={cur('/blog')}>Blog</a>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1">
+      <button type="button" id="open-search" class="btn-ghost !px-3 sm:!px-4" aria-label="Search resources" aria-haspopup="dialog">
+        <Icon name="search" size={20} /><span class="hidden sm:inline">Search</span><kbd class="ml-1 hidden rounded border border-line px-1.5 text-xs text-muted md:inline">Ctrl K</kbd>
+      </button>
+      <button type="button" id="theme-toggle" class="btn !px-3 hover:bg-soft" aria-label="Toggle dark mode" aria-pressed="false">
+        <Icon name="moon" class="dark:hidden" /><span class="sr-only">Theme</span>
+      </button>
+      <a href="/account" class="btn hidden !px-3 hover:bg-soft sm:inline-flex" aria-label="Account and login"><Icon name="user" /></a>
+      <button type="button" id="open-cart" class="btn relative !px-3 hover:bg-soft" aria-label="Open cart, 0 items">
+        <Icon name="cart" />
+        <span id="cart-count" hidden class="absolute -right-0.5 -top-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-accent-fg">0</span>
+      </button>
+      <MobileMenu client:load areas={pa.map(({ name, slug }) => ({ name, slug }))} professions={pr.map(({ name, slug }) => ({ name, slug }))} />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mega menu: disclosure buttons, closes on Escape / outside click.
+  const megas = [...document.querySelectorAll<HTMLElement>('[data-mega]')];
+  const closeAll = (except?: HTMLElement) => megas.forEach((m) => { if (m === except) return; m.querySelector('button')!.setAttribute('aria-expanded', 'false'); m.querySelector<HTMLElement>('[id^=mega]')!.hidden = true; });
+  megas.forEach((m) => {
+    const btn = m.querySelector('button')!, panel = m.querySelector<HTMLElement>('[id^=mega]')!;
+    btn.addEventListener('click', () => { const open = btn.getAttribute('aria-expanded') === 'true'; closeAll(m); btn.setAttribute('aria-expanded', String(!open)); panel.hidden = open; });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const o = megas.find((m) => m.querySelector('button')!.getAttribute('aria-expanded') === 'true'); closeAll(); o?.querySelector('button')!.focus(); } });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-mega]')) closeAll(); });
+  document.addEventListener('focusin', (e) => { if (!(e.target as HTMLElement).closest('[data-mega]')) closeAll(); });
+</script>
+<script>
+  import { $cartCount, $cartOpen } from '../lib/cart';
+  const badge = document.getElementById('cart-count')!, btn = document.getElementById('open-cart')!;
+  $cartCount.subscribe((n) => { badge.hidden = n === 0; badge.textContent = String(n); btn.setAttribute('aria-label', `Open cart, ${n} item${n === 1 ? '' : 's'}`); });
+  btn.addEventListener('click', () => $cartOpen.set(true));
+  // Theme toggle
+  const root = document.documentElement, tt = document.getElementById('theme-toggle')!;
+  const sync = () => { const dark = root.dataset.theme === 'dark'; tt.setAttribute('aria-pressed', String(dark)); };
+  sync();
+  tt.addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('sagewell:theme', next); } catch {} sync(); });
+</script>

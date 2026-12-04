@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import '@fontsource-variable/figtree/index.css';
+@import '@fontsource-variable/source-serif-4/index.css';
+
+/* Original "Sagewell" palette: sage + teal, warm cream, coral accent. All text pairs meet WCAG AA. */
+:root {
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --soft: #eef3ee;
+  --fg: #21302c;
+  --muted: #4a5a55;
+  --border: #d9dfd6;
+  --primary: #1d6a61;
+  --primary-fg: #ffffff;
+  --primary-soft: #dcebe6;
+  --accent: #b2432a;
+  --accent-fg: #ffffff;
+  --shadow: 0 1px 2px rgb(33 48 44 / 0.06), 0 6px 20px rgb(33 48 44 / 0.06);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #111917;
+  --surface: #18221f;
+  --soft: #1e2a26;
+  --fg: #e9f0ec;
+  --muted: #a8b9b2;
+  --border: #2d3c37;
+  --primary: #6fc6b6;
+  --primary-fg: #0b1815;
+  --primary-soft: #1d3a35;
+  --accent: #f29b80;
+  --accent-fg: #1b0e09;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 20px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --shadow-card: var(--shadow);
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { @apply bg-bg font-sans text-fg antialiased; font-size: 1.0625rem; line-height: 1.65; }
+  h1, h2, h3, h4 { @apply font-serif tracking-tight text-fg; line-height: 1.15; }
+  h1 { @apply text-4xl md:text-5xl font-semibold; }
+  h2 { @apply text-3xl font-semibold; }
+  h3 { @apply text-xl font-semibold; }
+  a { @apply text-primary underline-offset-4; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--primary-soft); }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility card { @apply rounded-(--radius-card) border border-line bg-surface shadow-card; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-semibold no-underline transition duration-200 hover:-translate-y-0.5 active:translate-y-0; }
+@utility btn-primary { @apply btn bg-primary text-primary-fg hover:brightness-110; }
+@utility btn-accent { @apply btn bg-accent text-accent-fg hover:brightness-110; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-fg hover:border-primary; }
+@utility input { @apply min-h-11 w-full rounded-xl border border-line bg-surface px-4 py-2 text-fg placeholder:text-muted; }
+@utility eyebrow { @apply text-sm font-bold uppercase tracking-widest text-primary; }
+@utility chip { @apply inline-flex items-center rounded-full bg-primary-soft px-3 py-0.5 text-sm font-medium text-fg; }
+@utility section { @apply py-14 md:py-20; }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--primary); color: var(--primary-fg); padding: .75rem 1.25rem; border-radius: 9999px; transition: top .15s; }
+.skip-link:focus { top: 1rem; }
+.sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .btn:hover { transform: none; }
+}
