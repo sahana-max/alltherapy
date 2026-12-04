@@ -7,7 +7,7 @@ const posts = await publishedPosts();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 ---
 <Base title="Blog" description="Practical ideas, strategies and stories for counselors, therapists and educators.">
-  <PageHeader title="Blog" intro="Practical ideas for the work you do every day." crumbs={[['Blog']]} />
+  <PageHeader illus="letter" titleHtml='Notes from <em class="accent text-primary">the studio</em>' title="Blog" intro="Practical ideas for the work you do every day." crumbs={[['Blog']]} />
   <div class="container-x section">
     <ul class="mb-8 flex flex-wrap gap-2" aria-label="Browse by tag">
       {tags.map((t) => <li><a class="chip no-underline" href={`/blog/tag/${tagSlug(t)}`}>#{t}</a></li>)}

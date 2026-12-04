@@ -4,8 +4,8 @@ import { formatDate, readingTime } from '../lib/format';
 const { post } = Astro.props;
 const d = post.data;
 ---
-<article class="card group relative flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
-  <div class="aspect-[16/9] overflow-hidden bg-soft" set:html={coverSvg(post.id, 'book')} />
+<article class="card lift group relative flex h-full flex-col overflow-hidden">
+  <div class="zoom-media aspect-[16/9] overflow-hidden bg-soft"><div class="h-full w-full" set:html={coverSvg(post.id, 'book', 0, d.title)} /></div>
   <div class="flex flex-1 flex-col gap-2 p-5">
     <p class="text-sm text-muted"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingTime(post.body)} min read</p>
     <h3 class="text-xl"><a href={`/blog/${post.id}`} class="text-fg no-underline after:absolute after:inset-0 hover:underline">{d.title}</a></h3>

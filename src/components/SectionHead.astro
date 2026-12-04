@@ -1,0 +1,8 @@
+---
+const { eyebrow, id, center = false, class: cls = '' } = Astro.props as { eyebrow?: string; id: string; center?: boolean; class?: string };
+---
+<div class:list={['max-w-2xl', center && 'mx-auto text-center', cls]} data-reveal>
+  {eyebrow && <p class="eyebrow mb-4">{eyebrow}</p>}
+  <h2 id={id}><slot /></h2>
+  {Astro.slots.has('sub') && <p class="mt-4 text-lg text-muted"><slot name="sub" /></p>}
+</div>

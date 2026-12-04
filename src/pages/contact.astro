@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 ---
 <Base title="Contact" description="Get in touch with the Sagewell team for support, licensing or partnerships.">
-  <PageHeader title="Contact us" intro="We reply within two business days." crumbs={[['Contact']]} />
+  <PageHeader illus="plane" titleHtml='Say <em class="accent text-primary">hello</em>' title="Contact us" intro="We reply within two business days." crumbs={[['Contact']]} />
   <div class="container-x section max-w-2xl">
     <form id="contact" novalidate class="space-y-5" aria-describedby="form-status">
       <div><label for="c-name" class="mb-1 block font-semibold">Name <span aria-hidden="true">*</span></label><input id="c-name" name="name" class="input" autocomplete="name" required aria-describedby="e-name" /><p id="e-name" class="mt-1 text-sm text-accent"></p></div>

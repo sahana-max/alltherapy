@@ -21,7 +21,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
   <div class="container-x section grid gap-10 lg:grid-cols-[1fr_16rem]">
     <article>
       <p class="mb-6 text-muted">By {d.author} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingTime(post.body)} min read</p>
-      <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-fg prose-p:text-fg prose-li:text-fg prose-strong:text-fg prose-a:text-primary"><Content /></div>
+      <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-fg prose-p:text-fg prose-li:text-fg prose-strong:text-fg prose-a:text-primary"><Content /></div>
       <ul class="mt-8 flex flex-wrap gap-2" aria-label="Tags">{d.tags.map((t) => <li><a class="chip no-underline" href={`/blog/tag/${tagSlug(t)}`}>#{t}</a></li>)}</ul>
     </article>
     {toc.length > 0 && (

@@ -1,26 +1,53 @@
 ---
+import { coverSvg } from '../lib/cover';
+import Illus from './illus/Illus.astro';
+interface Cover { slug: string; title: string; icon: string }
+const { covers, areas } = Astro.props as { covers: Cover[]; areas: string[] };
+const [a, b, c] = covers;
 ---
-<section class="relative overflow-hidden bg-gradient-to-b from-primary-soft/60 to-bg">
-  <div class="container-x grid items-center gap-10 py-14 md:grid-cols-[1.1fr_.9fr] md:py-24">
-    <div>
-      <p class="eyebrow mb-3">For counselors, therapists &amp; educators</p>
-      <h1>Calm, ready-to-use resources for the work you love.</h1>
-      <p class="mt-5 max-w-xl text-lg text-muted">Skip the late-night prep. Sagewell gives you thoughtfully designed lessons, worksheets and tools you can print, project or share in minutes.</p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="/membership" class="btn-accent">Join Membership</a>
-        <a href="/shop" class="btn-ghost">Browse Resources</a>
+<section class="relative isolate overflow-hidden bg-ink text-ink-fg">
+  <!-- soft glow fields -->
+  <div aria-hidden="true" class="pointer-events-none absolute -left-40 -top-40 -z-10 size-[36rem] rounded-full bg-primary/40 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -bottom-52 right-0 -z-10 size-[30rem] rounded-full bg-accent/15 blur-3xl"></div>
+
+  <div class="container-x grid items-center gap-14 pb-20 pt-14 md:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:pb-28">
+    <div class="intro">
+      <p class="eyebrow !text-accent"><span class="inline-block size-2 rounded-full bg-accent"></span> For counselors, therapists &amp; educators</p>
+      <h1 class="mt-5 !text-ink-fg">
+        Resources that make the <em class="accent relative whitespace-nowrap text-accent">helping part
+          <svg class="underline-draw absolute -bottom-2 left-0 w-full" viewBox="0 0 300 16" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M3 11c60-8 140-10 294-4" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
+        </em> lighter.
+      </h1>
+      <p class="mt-7 max-w-xl text-lg text-ink-muted md:text-xl">Thoughtfully designed lessons, worksheets and tools you can print, project or share in minutes, so your energy goes to the people in front of you.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/membership" class="btn-accent">Join Membership <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/shop" class="btn-ink-ghost">Browse Resources</a>
       </div>
-      <dl class="mt-10 grid max-w-md grid-cols-3 gap-4">
-        <div><dt class="text-sm text-muted">Resources</dt><dd class="font-serif text-3xl font-bold">1,000+</dd></div>
-        <div><dt class="text-sm text-muted">Professionals</dt><dd class="font-serif text-3xl font-bold">25k+</dd></div>
-        <div><dt class="text-sm text-muted">Avg. rating</dt><dd class="font-serif text-3xl font-bold">4.8★</dd></div>
+      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6">
+        <div><dt class="text-sm text-ink-muted">Resources</dt><dd class="font-display text-3xl font-bold md:text-4xl"><span data-count="1000">1,000</span>+</dd></div>
+        <div><dt class="text-sm text-ink-muted">Professionals</dt><dd class="font-display text-3xl font-bold md:text-4xl"><span data-count="25">25</span>k+</dd></div>
+        <div><dt class="text-sm text-ink-muted">Avg. rating</dt><dd class="font-display text-3xl font-bold md:text-4xl">4.8<span class="text-accent">★</span></dd></div>
       </dl>
-      <p class="mt-2 text-xs text-muted">Placeholder statistics for demonstration.</p>
+      <p class="mt-3 text-xs text-ink-muted/80">Placeholder statistics for demonstration.</p>
     </div>
-    <div class="relative hidden md:block" aria-hidden="true">
-      <div class="absolute -left-6 -top-6 size-40 rounded-full bg-accent/20"></div>
-      <div class="card relative rotate-2 p-6"><div class="mb-3 h-3 w-1/2 rounded bg-primary/70"></div><div class="mb-2 h-2 w-full rounded bg-line"></div><div class="mb-2 h-2 w-5/6 rounded bg-line"></div><div class="mb-6 h-2 w-2/3 rounded bg-line"></div><div class="grid grid-cols-3 gap-3"><div class="aspect-square rounded-xl bg-primary-soft"></div><div class="aspect-square rounded-xl bg-accent/25"></div><div class="aspect-square rounded-xl bg-soft"></div></div></div>
-      <div class="card absolute -bottom-6 -right-2 -rotate-3 px-5 py-3 font-semibold text-primary">✓ Print · Project · Share</div>
+
+    <!-- Collage of real catalog covers -->
+    <div class="relative mx-auto aspect-[1/1] w-full max-w-[34rem]" aria-hidden="true">
+      <div class="absolute inset-[8%] rounded-[3rem] bg-primary/30"></div>
+      <div class="float absolute left-[2%] top-[10%] w-[58%] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10" style="--r:-7deg" set:html={coverSvg(a.slug, a.icon, 0, a.title)} />
+      <div class="float float-2 absolute right-[0%] top-[2%] w-[48%] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10" style="--r:6deg" set:html={coverSvg(b.slug, b.icon, 0, b.title)} />
+      <div class="float float-3 absolute bottom-[4%] right-[10%] w-[56%] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10" style="--r:-3deg" set:html={coverSvg(c.slug, c.icon, 0, c.title)} />
+      <div class="float float-2 absolute bottom-[14%] left-[0%] w-[26%]"><Illus name="sprout" class="w-full drop-shadow-xl" /></div>
+      <div class="float float-3 absolute left-[30%] top-[-2%] rounded-full bg-surface px-4 py-2 text-sm font-semibold text-fg shadow-xl" style="--r:-4deg">✓ Print · Project · Share</div>
     </div>
+  </div>
+
+  <!-- Practice-area marquee -->
+  <div class="marquee overflow-hidden border-y border-black/10 bg-accent py-4 text-accent-fg" role="region" aria-label="Practice areas">
+    <ul class="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-xl font-semibold md:text-2xl">
+      {[...areas, ...areas].map((n, i) => (
+        <li aria-hidden={i >= areas.length ? 'true' : undefined} class="flex items-center gap-10">{n}<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor" /></svg></li>
+      ))}
+    </ul>
   </div>
 </section>

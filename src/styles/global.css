@@ -1,37 +1,52 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
-@import '@fontsource-variable/figtree/index.css';
-@import '@fontsource-variable/source-serif-4/index.css';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 
-/* Original "Sagewell" palette: sage + teal, warm cream, coral accent. All text pairs meet WCAG AA. */
+/* Sagewell — "Evergreen & Butter".
+   Layout idea: deep evergreen bands alternate with airy mint-white pages; butter yellow is the one loud note. */
 :root {
-  --bg: #fbf7f0;
+  --bg: #f5f8f4;
   --surface: #ffffff;
-  --soft: #eef3ee;
-  --fg: #21302c;
-  --muted: #4a5a55;
-  --border: #d9dfd6;
-  --primary: #1d6a61;
+  --soft: #e8f0ea;
+  --fg: #102521;
+  --muted: #475a55;
+  --border: #d4e0d8;
+  --primary: #145a4e;
   --primary-fg: #ffffff;
-  --primary-soft: #dcebe6;
-  --accent: #b2432a;
-  --accent-fg: #ffffff;
-  --shadow: 0 1px 2px rgb(33 48 44 / 0.06), 0 6px 20px rgb(33 48 44 / 0.06);
+  --primary-soft: #d6ebe3;
+  --ink: #0e2b27;          /* evergreen bands */
+  --ink-fg: #eef6f1;
+  --ink-muted: #b4cbc3;
+  --accent: #f5cf4a;        /* butter */
+  --accent-fg: #1b1a10;
+  --peach: #ff9e7d;
+  --lilac: #c9b8f0;
+  --sky: #9fd3e8;
+  --shadow: 0 1px 2px rgb(16 37 33 / 0.05), 0 12px 32px -12px rgb(16 37 33 / 0.18);
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #111917;
-  --surface: #18221f;
-  --soft: #1e2a26;
-  --fg: #e9f0ec;
-  --muted: #a8b9b2;
-  --border: #2d3c37;
-  --primary: #6fc6b6;
-  --primary-fg: #0b1815;
-  --primary-soft: #1d3a35;
-  --accent: #f29b80;
-  --accent-fg: #1b0e09;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 20px rgb(0 0 0 / 0.3);
+  --bg: #0b1513;
+  --surface: #12201d;
+  --soft: #172925;
+  --fg: #e7f1ec;
+  --muted: #a6bcb4;
+  --border: #253a35;
+  --primary: #7dd3bf;
+  --primary-fg: #06201b;
+  --primary-soft: #183a33;
+  --ink: #071210;
+  --ink-fg: #eef6f1;
+  --ink-muted: #a9c2ba;
+  --accent: #f5cf4a;
+  --accent-fg: #1b1a10;
+  --peach: #f0937a;
+  --lilac: #a996dd;
+  --sky: #6fb3cc;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
@@ -47,41 +62,100 @@
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-muted: var(--ink-muted);
+  --color-peach: var(--peach);
+  --color-lilac: var(--lilac);
+  --color-sky: var(--sky);
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', ui-sans-serif, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --shadow-card: var(--shadow);
-  --radius-card: 1rem;
+  --radius-card: 1.5rem;
+  --ease-out-soft: cubic-bezier(.22, 1, .36, 1);
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body { @apply bg-bg font-sans text-fg antialiased; font-size: 1.0625rem; line-height: 1.65; }
-  h1, h2, h3, h4 { @apply font-serif tracking-tight text-fg; line-height: 1.15; }
-  h1 { @apply text-4xl md:text-5xl font-semibold; }
-  h2 { @apply text-3xl font-semibold; }
-  h3 { @apply text-xl font-semibold; }
+  h1, h2, h3, h4 { @apply font-display text-fg; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; font-variation-settings: 'opsz' 96; }
+  h1 { @apply text-5xl font-bold md:text-7xl; }
+  h2 { @apply text-4xl font-bold md:text-5xl; }
+  h3 { @apply text-xl font-semibold; letter-spacing: -0.01em; line-height: 1.2; }
+  /* the italic serif accent used inside headings */
+  em.accent, .accent-word { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
   a { @apply text-primary underline-offset-4; }
-  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
-  ::selection { background: var(--primary-soft); }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
 }
 
-@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
-@utility card { @apply rounded-(--radius-card) border border-line bg-surface shadow-card; }
-@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-semibold no-underline transition duration-200 hover:-translate-y-0.5 active:translate-y-0; }
-@utility btn-primary { @apply btn bg-primary text-primary-fg hover:brightness-110; }
-@utility btn-accent { @apply btn bg-accent text-accent-fg hover:brightness-110; }
-@utility btn-ghost { @apply btn border border-line bg-surface text-fg hover:border-primary; }
-@utility input { @apply min-h-11 w-full rounded-xl border border-line bg-surface px-4 py-2 text-fg placeholder:text-muted; }
-@utility eyebrow { @apply text-sm font-bold uppercase tracking-widest text-primary; }
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility card { @apply rounded-(--radius-card) border border-line bg-surface; }
+@utility btn { @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 font-semibold no-underline transition duration-300 ease-(--ease-out-soft) active:scale-[.98]; }
+@utility btn-primary { @apply btn bg-primary text-primary-fg hover:shadow-[0_10px_30px_-10px_var(--primary)]; }
+@utility btn-accent { @apply btn bg-accent text-accent-fg hover:shadow-[0_10px_30px_-8px_var(--accent)]; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-fg hover:border-fg; }
+@utility btn-ink-ghost { @apply btn border border-white/25 text-ink-fg hover:border-white/70 hover:bg-white/5; }
+@utility input { @apply min-h-12 w-full rounded-2xl border border-line bg-surface px-4 py-2 text-fg transition placeholder:text-muted focus:border-primary; }
+@utility eyebrow { @apply inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-primary; }
 @utility chip { @apply inline-flex items-center rounded-full bg-primary-soft px-3 py-0.5 text-sm font-medium text-fg; }
-@utility section { @apply py-14 md:py-20; }
+@utility section { @apply py-20 md:py-28; }
+
+/* Buttons with an arrow nudge */
+.btn .arrow { transition: transform .35s var(--ease-out-soft); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Product / post card media zoom */
+.zoom-media > :first-child { transition: transform .8s var(--ease-out-soft); }
+.group:hover .zoom-media > :first-child { transform: scale(1.06); }
+.lift { transition: transform .5s var(--ease-out-soft), box-shadow .5s var(--ease-out-soft), border-color .3s; }
+.lift:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--primary); color: var(--primary-fg); padding: .75rem 1.25rem; border-radius: 9999px; transition: top .15s; }
 .skip-link:focus { top: 1rem; }
-.sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header condenses after scroll */
+.site-header { transition: box-shadow .4s, background-color .4s; }
+.site-header.is-scrolled { box-shadow: 0 8px 30px -18px rgb(0 0 0 / .35); }
+
+/* ---------- Motion ---------- */
+.mega:not([hidden]) { animation: fade-in .35s var(--ease-out-soft) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes float-a { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-14px) rotate(var(--r, 0deg)); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Hero entrance (on load) */
+.intro > * { animation: rise .9s var(--ease-out-soft) both; }
+.intro > *:nth-child(2) { animation-delay: .08s; } .intro > *:nth-child(3) { animation-delay: .16s; }
+.intro > *:nth-child(4) { animation-delay: .24s; } .intro > *:nth-child(5) { animation-delay: .32s; }
+.float { animation: float-a 7s ease-in-out infinite; }
+.float-2 { animation-duration: 9s; animation-delay: -2s; }
+.float-3 { animation-duration: 8s; animation-delay: -4s; }
+.spin-slow { animation: spin-slow 40s linear infinite; transform-origin: center; }
+.underline-draw path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s .6s var(--ease-out-soft) forwards; }
+
+/* Scroll reveal: content is visible by default; JS opts in by adding .reveal-on to <html>. */
+.reveal-on [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease-out-soft), transform .9s var(--ease-out-soft); transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
+
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+.slide-in { animation: fade-in .6s var(--ease-out-soft) both; }
+
+/* Smooth cross-page transitions (progressive enhancement, Chromium/Safari) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .btn:hover { transform: none; }
+  .reveal-on [data-reveal] { opacity: 1; transform: none; }
+  .lift:hover { transform: none; }
+  @view-transition { navigation: none; }
 }

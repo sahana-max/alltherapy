@@ -18,7 +18,7 @@ const { professions, practiceAreas } = await taxonomies();
 const topAreas = practiceAreas.filter((a) => products.some((p) => p.practiceAreas.includes(a.slug))).slice(0, 4);
 ---
 <Base title={`Resources for ${prof.name}s`} description={`${prof.description} Curated ${prof.name.toLowerCase()} resources from Sagewell.`}>
-  <PageHeader title={`Resources for ${prof.name}s`} intro={prof.description} crumbs={[['Find your profession'], [prof.name]]} />
+  <PageHeader dark illus="sprout" titleHtml={`Resources for <em class="accent text-accent">${prof.name.toLowerCase()}s</em>`} title={`Resources for ${prof.name}s`} intro={prof.description} crumbs={[['Find your profession'], [prof.name]]} />
   <section class="container-x pt-10" aria-labelledby="top-areas">
     <h2 id="top-areas" class="text-2xl">Popular with {prof.name.toLowerCase()}s</h2>
     <ul class="mt-4 flex flex-wrap gap-3">

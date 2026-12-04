@@ -3,17 +3,22 @@ import { coverSvg } from '../lib/cover';
 import { money, effectivePrice, type CardProduct } from '../lib/format';
 const { p, icon = 'leaf' } = Astro.props as { p: CardProduct; icon?: string };
 ---
-<article class="card group relative flex h-full flex-col overflow-hidden transition hover:-translate-y-1" data-professions={p.professions.join(' ')}>
-  <div class="aspect-[4/3] overflow-hidden bg-soft" set:html={coverSvg(p.slug, icon)} />
-  <div class="flex flex-1 flex-col gap-2 p-4">
-    <div class="flex flex-wrap gap-1.5">
-      {p.includedInMembership && <span class="chip">Included in membership</span>}
-      {p.salePrice && <span class="rounded-full bg-accent px-3 py-0.5 text-sm font-semibold text-accent-fg">Sale</span>}
+<article class="card lift group relative flex h-full flex-col overflow-hidden" data-professions={p.professions.join(' ')}>
+  <div class="zoom-media relative aspect-[4/3] overflow-hidden bg-soft">
+    <div class="h-full w-full" set:html={coverSvg(p.slug, icon, 0, p.title)} />
+    <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+      {p.includedInMembership && <span class="rounded-full bg-surface/95 px-3 py-1 text-xs font-bold text-fg shadow-sm">✓ In membership</span>}
+      {p.salePrice && <span class="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-fg shadow-sm">Sale</span>}
     </div>
-    <h3 class="text-lg"><a href={`/shop/${p.slug}`} class="text-fg no-underline after:absolute after:inset-0 hover:underline">{p.title}</a></h3>
-    <p class="text-sm text-muted">{p.format.join(' · ')} · {p.ageRange}</p>
-    <p class="mt-auto pt-2 font-semibold">
-      {p.salePrice ? (<><span class="text-accent">{money(p.salePrice)}</span> <s class="text-sm font-normal text-muted"><span class="sr-only">Original price </span>{money(p.price)}</s></>) : money(effectivePrice(p))}
-    </p>
+  </div>
+  <div class="flex flex-1 flex-col gap-1.5 p-5">
+    <p class="text-xs font-bold uppercase tracking-wider text-muted">{p.format.join(' · ')}</p>
+    <h3 class="text-lg"><a href={`/shop/${p.slug}`} class="text-fg no-underline after:absolute after:inset-0">{p.title}</a></h3>
+    <div class="mt-auto flex items-end justify-between pt-3">
+      <p class="font-display text-xl font-bold">
+        {p.salePrice ? (<><span>{money(p.salePrice)}</span> <s class="text-sm font-normal text-muted"><span class="sr-only">Original price </span>{money(p.price)}</s></>) : money(effectivePrice(p))}
+      </p>
+      <span class="text-sm text-muted">{p.ageRange}</span>
+    </div>
   </div>
 </article>

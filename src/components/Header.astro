@@ -7,18 +7,18 @@ const pa = areas.map((a) => a.data);
 const pr = professions.map((a) => a.data);
 const path = Astro.url.pathname;
 const cur = (p: string) => (path === p || path.startsWith(p + '/') ? 'page' : undefined);
-const linkCls = 'inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-semibold text-fg no-underline hover:bg-soft';
+const linkCls = 'inline-flex min-h-11 items-center gap-1 rounded-full px-4 font-semibold text-fg no-underline transition hover:bg-soft aria-[current=page]:bg-soft';
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
-  <div class="container-x flex h-16 items-center gap-2">
-    <a href="/" class="mr-2 flex items-center gap-2 font-serif text-2xl font-bold text-primary no-underline" aria-label="Sagewell home">
+<header class="site-header sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-xl">
+  <div class="container-x flex h-[4.5rem] items-center gap-2">
+    <a href="/" class="mr-4 flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-fg no-underline" aria-label="Sagewell home">
       <img src="/favicon.svg" width="32" height="32" alt="" /> Sagewell
     </a>
 
     <nav aria-label="Main" class="hidden flex-1 items-center lg:flex">
       <div class="relative" data-mega>
         <button type="button" class={linkCls} aria-expanded="false" aria-controls="mega-shop">Shop <Icon name="chevron" size={16} /></button>
-        <div id="mega-shop" hidden class="card absolute left-0 top-full mt-2 w-[44rem] p-5">
+        <div id="mega-shop" hidden class="card mega absolute left-0 top-full mt-3 w-[46rem] p-6 shadow-card">
           <div class="mb-3 flex items-center justify-between"><p class="eyebrow">Practice areas</p><a href="/shop" class="text-sm font-semibold">All resources →</a></div>
           <ul class="grid grid-cols-2 gap-1">
             {pa.map((a) => (<li><a href={`/category/${a.slug}`} class="flex items-start gap-3 rounded-xl p-2 text-fg no-underline hover:bg-soft"><Icon name={a.icon} class="mt-0.5 shrink-0 text-primary" /><span><span class="block font-semibold">{a.name}</span><span class="block text-sm text-muted">{a.description}</span></span></a></li>))}
@@ -27,7 +27,7 @@ const linkCls = 'inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-
       </div>
       <div class="relative" data-mega>
         <button type="button" class={linkCls} aria-expanded="false" aria-controls="mega-prof">Find Your Profession <Icon name="chevron" size={16} /></button>
-        <div id="mega-prof" hidden class="card absolute left-0 top-full mt-2 w-[30rem] p-5">
+        <div id="mega-prof" hidden class="card mega absolute left-0 top-full mt-3 w-[32rem] p-6 shadow-card">
           <ul class="grid gap-1">
             {pr.map((a) => (<li><a href={`/profession/${a.slug}`} class="flex items-start gap-3 rounded-xl p-2 text-fg no-underline hover:bg-soft"><Icon name={a.icon} class="mt-0.5 shrink-0 text-primary" /><span><span class="block font-semibold">{a.name}</span><span class="block text-sm text-muted">{a.description}</span></span></a></li>))}
           </ul>

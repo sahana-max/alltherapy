@@ -18,10 +18,11 @@ const fullTitle = title === 'Home' ? 'Sagewell: Resources for counselors, therap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Sagewell blog" href="/rss.xml" />
-    <meta name="theme-color" content="#1d6a61" />
+    <meta name="theme-color" content="#0e2b27" />
     <Seo title={fullTitle} description={description} image={image} type={type} noindex={noindex} />
     <script is:inline>
       try { var t = localStorage.getItem('sagewell:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; } catch (e) {}
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-on');
     </script>
     <slot name="head" />
   </head>
@@ -35,6 +36,27 @@ const fullTitle = title === 'Home' ? 'Sagewell: Resources for counselors, therap
     <CartDrawer client:load />
   </body>
 </html>
+
+<script>
+  // Scroll reveal, header shadow and stat count-up.
+  const root = document.documentElement;
+  if (root.classList.contains('reveal-on')) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    // Safety net: never leave content hidden.
+    setTimeout(() => document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 1500);
+    const counters = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return; counters.unobserve(e.target);
+      const el = e.target as HTMLElement, end = Number(el.dataset.count), t0 = performance.now();
+      const tick = (t: number) => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }));
+    document.querySelectorAll('[data-count]').forEach((el) => counters.observe(el));
+  }
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
 
 <script>
   // Add-to-cart buttons: <button data-add-to-cart data-slug data-title data-price>

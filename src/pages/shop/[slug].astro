@@ -26,20 +26,20 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: d.title
   <PageHeader title={d.title} crumbs={[['Shop', '/shop'], [areas.find((a) => a.slug === d.practiceAreas[0])?.name ?? 'Resource', `/category/${d.practiceAreas[0]}`], [d.title]]} />
   <div class="container-x section grid gap-10 lg:grid-cols-[1.2fr_1fr]">
     <div>
-      <div class="card overflow-hidden" aria-label="Product images" role="group">
-        <div class="aspect-[4/3]" set:html={coverSvg(d.slug, iconOf(product), 0)} />
+      <div class="card intro overflow-hidden" aria-label="Product images" role="group">
+        <div class="aspect-[4/3]" set:html={coverSvg(d.slug, iconOf(product), 0, d.title)} />
       </div>
       <ul class="mt-3 grid grid-cols-3 gap-3">
-        {[0, 1, 2].map((v) => <li class="card aspect-[4/3] overflow-hidden" set:html={coverSvg(d.slug, iconOf(product), v)} />)}
+        {[0, 1, 2].map((v) => <li class="card lift aspect-[4/3] overflow-hidden" set:html={coverSvg(d.slug, iconOf(product), v, d.title)} />)}
       </ul>
-      <p class="mt-2 text-xs text-muted">Placeholder preview art. Replace with real product images.</p>
+      <p class="mt-2 text-xs text-muted">Generated preview art. Replace with real product images.</p>
     </div>
     <div>
       <div class="flex flex-wrap gap-2">
         {d.includedInMembership && <a href="/membership" class="chip no-underline">✓ Included in membership</a>}
         {d.salePrice && <span class="rounded-full bg-accent px-3 py-0.5 text-sm font-semibold text-accent-fg">On sale</span>}
       </div>
-      <p class="mt-4 text-3xl font-bold" data-pagefind-meta="price">
+      <p class="mt-4 font-display text-4xl font-bold" data-pagefind-meta="price">
         {d.salePrice ? (<><span class="text-accent">{money(d.salePrice)}</span> <s class="text-lg font-normal text-muted"><span class="sr-only">Original price </span>{money(d.price)}</s></>) : money(d.price)}
       </p>
       <p class="mt-3 text-muted">{d.shortDescription}</p>
@@ -57,7 +57,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: d.title
       </ul>
     </div>
   </div>
-  <section class="container-x pb-6"><div class="prose prose-lg max-w-3xl prose-headings:font-serif prose-a:text-primary prose-headings:text-fg prose-p:text-fg prose-li:text-fg prose-strong:text-fg"><Content /></div></section>
+  <section class="container-x pb-6"><div class="prose prose-lg max-w-3xl prose-headings:font-display prose-a:text-primary prose-headings:text-fg prose-p:text-fg prose-li:text-fg prose-strong:text-fg"><Content /></div></section>
   {related.length > 0 && (
     <section class="section bg-soft" aria-labelledby="rel-h"><div class="container-x">
       <h2 id="rel-h">You might also like</h2>

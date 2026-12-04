@@ -101,17 +101,22 @@ export default function ProductFilters({ products, professions, areas, formats, 
         ) : (
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((p) => (
-              <li key={p.slug}>
-                <article className="card group relative flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
-                  <div className="aspect-[4/3] overflow-hidden bg-soft" dangerouslySetInnerHTML={{ __html: coverSvg(p.slug, iconOf(p)) }} />
-                  <div className="flex flex-1 flex-col gap-2 p-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.includedInMembership && <span className="chip">Included in membership</span>}
-                      {p.salePrice && <span className="rounded-full bg-accent px-3 py-0.5 text-sm font-semibold text-accent-fg">Sale</span>}
+              <li key={p.slug} className="slide-in">
+                <article className="card lift group relative flex h-full flex-col overflow-hidden">
+                  <div className="zoom-media relative aspect-[4/3] overflow-hidden bg-soft">
+                    <div className="h-full w-full" dangerouslySetInnerHTML={{ __html: coverSvg(p.slug, iconOf(p), 0, p.title) }} />
+                    <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                      {p.includedInMembership && <span className="rounded-full bg-surface/95 px-3 py-1 text-xs font-bold text-fg shadow-sm">✓ In membership</span>}
+                      {p.salePrice && <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-fg shadow-sm">Sale</span>}
                     </div>
-                    <h3 className="text-lg"><a href={`/shop/${p.slug}`} className="text-fg no-underline after:absolute after:inset-0 hover:underline">{p.title}</a></h3>
-                    <p className="text-sm text-muted">{p.format.join(' · ')} · {p.ageRange}</p>
-                    <p className="mt-auto pt-2 font-semibold">{p.salePrice ? <><span className="text-accent">{money(p.salePrice)}</span> <s className="text-sm font-normal text-muted"><span className="sr-only">Original price </span>{money(p.price)}</s></> : money(p.price)}</p>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-1.5 p-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted">{p.format.join(' · ')}</p>
+                    <h3 className="text-lg"><a href={`/shop/${p.slug}`} className="text-fg no-underline after:absolute after:inset-0">{p.title}</a></h3>
+                    <div className="mt-auto flex items-end justify-between pt-3">
+                      <p className="font-display text-xl font-bold">{p.salePrice ? <><span>{money(p.salePrice)}</span> <s className="text-sm font-normal text-muted"><span className="sr-only">Original price </span>{money(p.price)}</s></> : money(p.price)}</p>
+                      <span className="text-sm text-muted">{p.ageRange}</span>
+                    </div>
                   </div>
                 </article>
               </li>
@@ -122,7 +127,7 @@ export default function ProductFilters({ products, professions, areas, formats, 
           <nav aria-label="Pagination" className="mt-8 flex flex-wrap justify-center gap-2">
             <button type="button" className="btn-ghost" disabled={cur === 1} onClick={() => { setPage(cur - 1); scrollTo({ top: 0 }); }}>Previous</button>
             {Array.from({ length: pages }, (_, n) => (
-              <button key={n} type="button" className={n + 1 === cur ? 'btn-primary' : 'btn-ghost'} aria-current={n + 1 === cur ? 'page' : undefined} aria-label={`Page ${n + 1}`} onClick={() => { setPage(n + 1); scrollTo({ top: 0 }); }}>{n + 1}</button>
+              <button key={n} type="button" className={`${n + 1 === cur ? 'btn-primary' : 'btn-ghost'} !px-4`} aria-current={n + 1 === cur ? 'page' : undefined} aria-label={`Page ${n + 1}`} onClick={() => { setPage(n + 1); scrollTo({ top: 0 }); }}>{n + 1}</button>
             ))}
             <button type="button" className="btn-ghost" disabled={cur === pages} onClick={() => { setPage(cur + 1); scrollTo({ top: 0 }); }}>Next</button>
           </nav>
