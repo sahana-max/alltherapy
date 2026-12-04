@@ -1,0 +1,1 @@
+import{r as n}from"./index.DK-fsZOb.js";function u(r,s){const t=n.useRef(null);return n.useEffect(()=>{const e=t.current;e&&(r&&!e.open&&e.showModal(),!r&&e.open&&e.close())},[r]),n.useEffect(()=>{const e=t.current;if(!e)return;const o=()=>s();return e.addEventListener("close",o),()=>e.removeEventListener("close",o)},[s]),t}export{u};

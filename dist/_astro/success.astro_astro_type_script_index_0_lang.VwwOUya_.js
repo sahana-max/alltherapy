@@ -1,0 +1,1 @@
+import{d as e}from"./cart.BD_oEosi.js";e();new URLSearchParams(location.search).get("type")==="membership"&&(document.getElementById("ok-msg").textContent="Welcome to Sagewell Membership! Your account will be activated shortly.");
